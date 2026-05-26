@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button><a href="profile.html" class="avatar">JD</a></div>
+      </header>
+      <main class="main-content">
+        <div class="page-header">
+          <div><h1 class="page-title" id="event-title">Event</h1><p class="page-subtitle"><span id="event-date"></span> · <span id="event-time"></span></p></div>
+          <div class="flex gap-1">
+            <a href="add-event.html" class="btn btn-secondary">Edit</a>
+            <button class="btn btn-ghost" id="delete-event-btn">Delete</button>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="glass-card">
+            <div class="section-title">Details</div>
+            <p class="mb-2"><strong>Location:</strong> <span id="event-location"></span></p>
+            <p class="mb-2"><strong>Category:</strong> <span class="tag" id="event-category"></span></p>
+            <p class="mb-2"><strong>Priority:</strong> <span id="event-priority" class="priority-high"></span></p>
+            <p class="mb-2" id="event-description"></p>
+            <div class="section-title mt-2">Attendees</div>
+            <div class="avatar-group" id="event-attendees"></div>
+            <div class="section-title mt-2">Notes</div>
+            <p class="text-muted" id="event-notes"></p>
+          </div>
+          <div>
+            <div class="glass-card mb-2">
+              <div class="section-title">Attachments</div>
+              <p class="text-sm text-muted">📎 agenda.pdf · 📎 slides.pptx · 📎 notes.docx</p>
+            </div>
+            <div class="glass-card mb-2">
+              <div class="section-title">Event QR Code</div>
+              <div class="qr-placeholder">QR CODE<br>Scan to join</div>
+            </div>
+            <div class="glass-card">
+              <div class="section-title">Reminder</div>
+              <p class="text-sm">30 minutes before · <button class="btn btn-ghost btn-sm" onclick="ChronosReminders.snooze('rem-0')">Snooze</button></p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script><script src="js/events.js"></script><script src="js/reminders.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ChronosEvents.renderEventDetails();
+      const id = new URLSearchParams(location.search).get('id');
+      document.getElementById('delete-event-btn')?.addEventListener('click', () => {
+        if (confirm('Delete this event?')) ChronosEvents.deleteEvent(id);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button></div>
+      </header>
+      <main class="main-content">
+        <div class="glass-card profile-header">
+          <div class="profile-avatar">JD</div>
+          <h2>Jordan Davis</h2>
+          <p class="text-accent">Productivity Enthusiast · Workspace Member</p>
+          <p class="text-muted text-sm mt-1">Member since January 2024 · 526 events managed</p>
+        </div>
+        <div class="grid grid-3 mb-2">
+          <div class="glass-card stat-card"><span class="stat-label">Events Created</span><div class="stat-value">342</div></div>
+          <div class="glass-card stat-card"><span class="stat-label">Tasks Completed</span><div class="stat-value">891</div></div>
+          <div class="glass-card stat-card"><span class="stat-label">Focus Hours</span><div class="stat-value">156h</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="glass-card">
+            <div class="section-title">Profile Information</div>
+            <div class="form-group"><label class="form-label">Display Name</label><input class="form-input" value="Jordan Davis"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="jordan.davis@workspace.local"></div>
+            <div class="form-group"><label class="form-label">Role</label><input class="form-input" value="Team Lead"></div>
+            <button class="btn btn-primary">Save Changes</button>
+          </div>
+          <div class="glass-card">
+            <div class="section-title">Preferences</div>
+            <div class="setting-row"><span>Email digests</span><div class="toggle-switch active" data-setting="email_digest"></div></div>
+            <div class="setting-row"><span>Share availability</span><div class="toggle-switch active" data-setting="share_avail"></div></div>
+            <div class="setting-row"><span>Public profile</span><div class="toggle-switch" data-setting="public_profile"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Schedule - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button><button class="icon-btn" id="notif-btn">🔔</button><div class="dropdown" id="notif-dropdown"></div><a href="profile.html" class="avatar">JD</a></div>
+      </header>
+      <main class="main-content">
+        <div class="page-header">
+          <div><h1 class="page-title">Daily Schedule</h1><p class="page-subtitle">Your hour-by-hour agenda</p></div>
+          <div class="view-switcher">
+            <a href="calendar.html">Month</a><a href="weekly.html">Week</a><a href="daily.html" class="active">Day</a><a href="timeline.html">Timeline</a>
+          </div>
+        </div>
+        <div class="calendar-toolbar">
+          <div class="calendar-nav">
+            <button class="btn btn-secondary btn-sm" id="cal-prev">←</button>
+            <h2 id="calendar-title"></h2>
+            <button class="btn btn-secondary btn-sm" id="cal-next">→</button>
+            <button class="btn btn-ghost btn-sm" id="cal-today">Today</button>
+          </div>
+          <a href="add-event.html" class="btn btn-primary btn-sm">+ Add Event</a>
+        </div>
+        <div class="grid grid-3">
+          <div class="glass-card" style="grid-column:span 2">
+            <div class="daily-timeline" id="daily-timeline"></div>
+          </div>
+          <div>
+            <div class="glass-card mb-2">
+              <div class="section-title">Quick Stats</div>
+              <p class="text-sm">Events today: <strong id="daily-count">0</strong></p>
+              <p class="text-sm mt-1">Next event countdown: <strong class="text-accent" data-countdown="" id="countdown"></strong></p>
+            </div>
+            <div class="glass-card mini-calendar">
+              <div class="section-title">Mini Calendar</div>
+              <div class="calendar-grid" id="mini-calendar-grid" style="font-size:0.7rem"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <a href="add-event.html" class="fab">+</a>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script><script src="js/calendar.js"></script><script src="js/reminders.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ChronosCalendar.initDaily();
+      const today = ChronosData.getTodayEvents();
+      document.getElementById('daily-count').textContent = today.length;
+      if (today.length) {
+        const next = new Date();
+        const [h, m] = today[0].startTime.split(':');
+        next.setHours(+h, +m, 0);
+        document.getElementById('countdown').dataset.countdown = next.toISOString();
+      }
+      ChronosReminders.startCountdowns();
+    });
+  </script>
+</body>
+</html>

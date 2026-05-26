@@ -1,0 +1,159 @@
+/* Responsive design */
+@media (max-width: 1200px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition);
+  }
+
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .search-bar {
+    max-width: none;
+    flex: 1;
+  }
+
+  .calendar-day {
+    min-height: 80px;
+  }
+
+  .week-grid {
+    overflow-x: auto;
+    min-width: 700px;
+  }
+
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .main-content { padding: 1rem; }
+
+  .page-title { font-size: 1.35rem; }
+
+  .grid-3,
+  .grid-4 { grid-template-columns: 1fr; }
+
+  .topbar {
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-height);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .topbar-actions .icon-btn span.hide-mobile { display: none; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .calendar-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-nav h2 { min-width: auto; font-size: 1rem; }
+
+  .view-switcher {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .calendar-day {
+    min-height: 60px;
+    padding: 0.25rem;
+  }
+
+  .day-event { display: none; }
+  .day-more { display: block; }
+
+  .hero-title { font-size: 1.5rem; }
+
+  .timer-display { font-size: 2.5rem; }
+
+  .fab {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 48px;
+    height: 48px;
+  }
+
+  .dropdown {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    top: auto;
+    bottom: 1rem;
+    max-width: none;
+  }
+
+  .toast {
+    min-width: auto;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .heatmap-grid {
+    grid-template-columns: repeat(26, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-value { font-size: 1.5rem; }
+
+  .calendar-grid .calendar-weekday {
+    padding: 0.35rem;
+    font-size: 0.6rem;
+  }
+
+  .calendar-day .day-number {
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+  }
+
+  .tabs { overflow-x: auto; flex-wrap: nowrap; }
+
+  .modal { border-radius: var(--radius-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

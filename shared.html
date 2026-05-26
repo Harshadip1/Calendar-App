@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Calendars - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button><a href="profile.html" class="avatar">JD</a></div>
+      </header>
+      <main class="main-content">
+        <div class="page-header">
+          <div><h1 class="page-title">Shared Calendars</h1><p class="page-subtitle">Collaborate across teams and projects</p></div>
+          <button class="btn btn-primary" onclick="ChronosApp.showToast('Calendar shared!', 'success')">+ Share Calendar</button>
+        </div>
+        <div class="grid grid-3" id="shared-calendars"></div>
+      </main>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script>
+  <script>
+    const shared = [
+      { name: 'Engineering Sprint', members: 12, events: 48, color: '#7C3AED' },
+      { name: 'Design Team', members: 6, events: 32, color: '#06B6D4' },
+      { name: 'Marketing Campaigns', members: 8, events: 56, color: '#22C55E' },
+      { name: 'Company All-Hands', members: 120, events: 24, color: '#F59E0B' },
+      { name: 'Project Alpha', members: 5, events: 89, color: '#EC4899' },
+      { name: 'Project Beta', members: 7, events: 67, color: '#3B82F6' },
+      { name: 'HR & Recruiting', members: 4, events: 21, color: '#EF4444' },
+      { name: 'Support Rotation', members: 10, events: 40, color: '#14B8A6' },
+      { name: 'Leadership', members: 6, events: 18, color: '#8B5CF6' },
+    ];
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('shared-calendars').innerHTML = shared.map(s => `
+        <div class="glass-card">
+          <div style="width:100%;height:4px;background:${s.color};border-radius:99px;margin-bottom:1rem"></div>
+          <h4>${s.name}</h4>
+          <p class="text-sm text-muted">${s.members} members · ${s.events} events</p>
+          <div class="avatar-group mt-2">${ChronosData.team.slice(0,4).map(t=>`<span class="avatar avatar-sm">${t.initials}</span>`).join('')}</div>
+          <button class="btn btn-secondary btn-sm mt-2 w-full">View Calendar</button>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

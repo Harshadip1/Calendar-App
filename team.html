@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Calendar - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button><a href="profile.html" class="avatar">JD</a></div>
+      </header>
+      <main class="main-content">
+        <div class="page-header"><div><h1 class="page-title">Team Calendar</h1><p class="page-subtitle">24 team members · Shared workspace schedules</p></div></div>
+        <div class="grid grid-4 mb-2" id="team-grid"></div>
+        <div class="grid grid-2">
+          <div class="glass-card">
+            <div class="section-title">Team Events This Week</div>
+            <div id="team-events"></div>
+          </div>
+          <div class="glass-card">
+            <div class="section-title">Collaboration Feed</div>
+            <div class="activity-feed" id="team-feed"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('team-grid').innerHTML = ChronosData.team.map(t => `
+        <div class="glass-card team-card">
+          <div class="avatar">${t.initials}</div>
+          <h4>${t.name}</h4>
+          <p class="role">${t.role}</p>
+          <p class="text-sm text-muted">${t.department}</p>
+          <p class="text-sm mt-1">${t.eventsToday} events today</p>
+        </div>
+      `).join('');
+      document.getElementById('team-events').innerHTML = ChronosData.meetings.slice(0, 10).map(m => ChronosApp.renderEventItem({...m, startTime: m.startTime, title: m.title, location: m.room, category: 'meeting', color: '#22C55E', priority: 'medium'})).join('');
+      document.getElementById('team-feed').innerHTML = ChronosData.activities.slice(0, 15).map(a => `
+        <div class="activity-item"><div class="activity-icon meeting">👥</div><div class="activity-text"><strong>${a.user}</strong> ${a.action}: ${a.target}<span class="activity-time">${ChronosApp.formatRelativeTime(a.time)}</span></div></div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

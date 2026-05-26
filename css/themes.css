@@ -1,0 +1,132 @@
+/* Theme customization */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.theme-card {
+  aspect-ratio: 1.2;
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: all var(--transition);
+}
+
+.theme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.theme-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3);
+}
+
+.theme-preview {
+  height: 70%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  gap: 4px;
+}
+
+.theme-preview-bar {
+  height: 8px;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+.theme-name {
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  background: var(--bg-secondary);
+}
+
+/* Preset themes */
+.theme-midnight .theme-preview { background: linear-gradient(160deg, #0F172A, #1E1B4B); }
+.theme-midnight .theme-preview-bar:nth-child(1) { background: #7C3AED; width: 60%; }
+.theme-midnight .theme-preview-bar:nth-child(2) { background: #06B6D4; width: 40%; }
+.theme-midnight .theme-preview-bar:nth-child(3) { background: #334155; width: 80%; }
+
+.theme-aurora .theme-preview { background: linear-gradient(160deg, #042f2e, #134e4a); }
+.theme-aurora .theme-preview-bar:nth-child(1) { background: #14B8A6; width: 55%; }
+.theme-aurora .theme-preview-bar:nth-child(2) { background: #2DD4BF; width: 70%; }
+.theme-aurora .theme-preview-bar:nth-child(3) { background: #0D9488; width: 45%; }
+
+.theme-sunset .theme-preview { background: linear-gradient(160deg, #431407, #7c2d12); }
+.theme-sunset .theme-preview-bar:nth-child(1) { background: #F97316; width: 65%; }
+.theme-sunset .theme-preview-bar:nth-child(2) { background: #FB923C; width: 50%; }
+.theme-sunset .theme-preview-bar:nth-child(3) { background: #EA580C; width: 75%; }
+
+.theme-ocean .theme-preview { background: linear-gradient(160deg, #0c4a6e, #075985); }
+.theme-ocean .theme-preview-bar:nth-child(1) { background: #0EA5E9; width: 60%; }
+.theme-ocean .theme-preview-bar:nth-child(2) { background: #38BDF8; width: 45%; }
+.theme-ocean .theme-preview-bar:nth-child(3) { background: #0284C7; width: 70%; }
+
+.theme-rose .theme-preview { background: linear-gradient(160deg, #4c0519, #831843); }
+.theme-rose .theme-preview-bar:nth-child(1) { background: #EC4899; width: 55%; }
+.theme-rose .theme-preview-bar:nth-child(2) { background: #F472B6; width: 65%; }
+.theme-rose .theme-preview-bar:nth-child(3) { background: #DB2777; width: 40%; }
+
+.theme-forest .theme-preview { background: linear-gradient(160deg, #14532d, #166534); }
+.theme-forest .theme-preview-bar:nth-child(1) { background: #22C55E; width: 50%; }
+.theme-forest .theme-preview-bar:nth-child(2) { background: #4ADE80; width: 70%; }
+.theme-forest .theme-preview-bar:nth-child(3) { background: #16A34A; width: 55%; }
+
+.theme-light .theme-preview { background: linear-gradient(160deg, #F8FAFC, #E2E8F0); }
+.theme-light .theme-preview-bar:nth-child(1) { background: #7C3AED; width: 60%; }
+.theme-light .theme-preview-bar:nth-child(2) { background: #06B6D4; width: 45%; }
+.theme-light .theme-preview-bar:nth-child(3) { background: #CBD5E1; width: 80%; }
+
+/* Accent color picker */
+.color-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all var(--transition);
+}
+
+.color-swatch:hover,
+.color-swatch.active {
+  transform: scale(1.15);
+  border-color: white;
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* Theme-applied overrides */
+[data-accent="cyan"] { --accent: #06B6D4; --accent-light: #22D3EE; }
+[data-accent="green"] { --accent: #22C55E; --accent-light: #4ADE80; }
+[data-accent="orange"] { --accent: #F97316; --accent-light: #FB923C; }
+[data-accent="pink"] { --accent: #EC4899; --accent-light: #F472B6; }
+[data-accent="blue"] { --accent: #3B82F6; --accent-light: #60A5FA; }
+
+[data-theme-preset="aurora"] {
+  --bg-primary: #042f2e;
+  --primary: #14B8A6;
+  --gradient-primary: linear-gradient(135deg, #14B8A6, #2DD4BF);
+}
+
+[data-theme-preset="sunset"] {
+  --bg-primary: #431407;
+  --primary: #F97316;
+  --gradient-primary: linear-gradient(135deg, #F97316, #EF4444);
+}
+
+[data-theme-preset="ocean"] {
+  --bg-primary: #0c4a6e;
+  --primary: #0EA5E9;
+  --gradient-primary: linear-gradient(135deg, #0EA5E9, #6366F1);
+}

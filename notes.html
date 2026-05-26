@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes & Agenda - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button><a href="profile.html" class="avatar">JD</a></div>
+      </header>
+      <main class="main-content">
+        <div class="page-header"><div><h1 class="page-title">Notes & Agenda</h1><p class="page-subtitle">40 notes · Daily planning & meeting minutes</p></div></div>
+        <div class="grid grid-2 mb-2">
+          <div class="glass-card">
+            <div class="section-title">Today's Agenda</div>
+            <div id="agenda-list"></div>
+          </div>
+          <div class="glass-card">
+            <div class="section-title">Rich Text Editor</div>
+            <div class="form-textarea" style="min-height:200px;background:var(--bg-primary);padding:1rem" contenteditable="true">
+              <strong>Daily Planning - </strong><span id="agenda-date"></span><br><br>
+              □ Review morning emails<br>
+              □ Team standup at 9:00 AM<br>
+              □ Deep work block 10:00 - 12:00<br>
+              □ Lunch & walk<br>
+              □ Afternoon meetings<br>
+              □ End of day review
+            </div>
+          </div>
+        </div>
+        <div class="section-title">Sticky Notes</div>
+        <div class="grid grid-4" id="sticky-notes"></div>
+        <div class="section-title mt-2">All Notes</div>
+        <div id="notes-list"></div>
+      </main>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('agenda-date').textContent = new Date().toLocaleDateString();
+      document.getElementById('agenda-list').innerHTML = ChronosData.getTodayEvents().map((e,i) => `
+        <div class="flex gap-2 mb-1" style="padding:0.5rem 0;border-bottom:1px solid var(--border)">
+          <input type="checkbox" ${i<2?'checked':''}><span>${e.startTime} - ${e.title}</span>
+        </div>
+      `).join('');
+      document.getElementById('sticky-notes').innerHTML = ChronosData.notes.slice(0,8).map(n => `
+        <div class="sticky-note"><strong>${n.title}</strong><p style="font-size:0.8rem;margin-top:0.5rem">${n.content.split('\n')[0]}...</p></div>
+      `).join('');
+      document.getElementById('notes-list').innerHTML = ChronosData.notes.map(n => `
+        <div class="glass-card mb-2">
+          <div class="flex flex-between"><h4>${n.title} ${n.pinned?'📌':''}</h4><span class="text-sm text-muted">${n.date}</span></div>
+          <pre class="text-sm text-muted mt-1" style="white-space:pre-wrap;font-family:inherit">${n.content}</pre>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

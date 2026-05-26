@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Event - Chronos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="particles"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar"><div class="sidebar-header"><div class="logo">C</div><span class="logo-text">Chronos</span></div><nav class="sidebar-nav" id="sidebar-nav"></nav></aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" id="global-search"></div>
+        <div class="topbar-actions"><button class="icon-btn" id="theme-toggle">🌓</button><a href="profile.html" class="avatar">JD</a></div>
+      </header>
+      <main class="main-content">
+        <div class="page-header">
+          <div><h1 class="page-title">Create New Event</h1><p class="page-subtitle">Schedule with reminders, attendees, and attachments</p></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="glass-card">
+            <form id="add-event-form">
+              <div class="form-group"><label class="form-label">Event Title *</label><input class="form-input" name="title" required placeholder="Enter event title"></div>
+              <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" name="description" placeholder="Event details and agenda"></textarea></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Date *</label><input class="form-input" type="date" name="date" required></div>
+                <div class="form-group"><label class="form-label">Category</label>
+                  <select class="form-select" name="category">
+                    <option value="work">Work</option><option value="personal">Personal</option><option value="meeting">Meeting</option>
+                    <option value="health">Health</option><option value="learning">Learning</option><option value="social">Social</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Start Time</label><input class="form-input" type="time" name="startTime" value="09:00"></div>
+                <div class="form-group"><label class="form-label">End Time</label><input class="form-input" type="time" name="endTime" value="10:00"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Location</label><input class="form-input" name="location" placeholder="Conference room or virtual link"></div>
+                <div class="form-group"><label class="form-label">Priority</label>
+                  <select class="form-select" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Reminder</label>
+                  <select class="form-select" name="reminder"><option value="15min">15 min before</option><option value="30min" selected>30 min before</option><option value="1hour">1 hour before</option><option value="1day">1 day before</option></select>
+                </div>
+                <div class="form-group"><label class="form-label">Recurring</label>
+                  <select class="form-select" name="recurring"><option value="none">None</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+                </div>
+              </div>
+              <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" name="notes" placeholder="Additional notes"></textarea></div>
+              <button type="submit" class="btn btn-primary w-full">Create Event</button>
+            </form>
+          </div>
+          <div>
+            <div class="glass-card mb-2">
+              <div class="section-title">🎤 Voice Event Input</div>
+              <p class="text-sm text-muted mb-2">Say "Schedule team meeting tomorrow at 2 PM"</p>
+              <button class="btn btn-secondary w-full" onclick="ChronosApp.showToast('Voice input UI ready — demo mode', 'info')">🎙️ Start Voice Input</button>
+            </div>
+            <div class="glass-card mb-2">
+              <div class="section-title">Event Templates</div>
+              <div class="ai-suggestion" onclick="ChronosApp.showToast('Template applied', 'success')">📋 Team Standup (30 min)</div>
+              <div class="ai-suggestion" onclick="ChronosApp.showToast('Template applied', 'success')">📋 1:1 Meeting (45 min)</div>
+              <div class="ai-suggestion" onclick="ChronosApp.showToast('Template applied', 'success')">📋 Focus Block (2 hours)</div>
+              <div class="ai-suggestion" onclick="ChronosApp.showToast('Template applied', 'success')">📋 Client Call (60 min)</div>
+            </div>
+            <div class="glass-card">
+              <div class="section-title">Invite People</div>
+              <div class="avatar-group mb-2" id="invite-avatars"></div>
+              <input class="form-input" placeholder="Add attendee email...">
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/app.js"></script><script src="js/themes.js"></script><script src="js/events.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ChronosEvents.initAddEventForm();
+      document.getElementById('invite-avatars').innerHTML = ChronosData.team.slice(0, 5).map(t => `<span class="avatar" title="${t.name}">${t.initials}</span>`).join('');
+    });
+  </script>
+</body>
+</html>
